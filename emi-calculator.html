@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI calculator | Money Simple</title>
+<meta name="description" content="Find the monthly EMI and total interest on a home, car or personal loan.">
+<meta property="og:title" content="EMI calculator | Money Simple">
+<meta property="og:description" content="Find the monthly EMI and total interest on a home, car or personal loan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span>₹</span> Money Simple</a>
+<nav class="nav" aria-label="Main"><a href="calculators.html">Calculators</a><a href="guides.html">Guides</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<h1>EMI calculator</h1><p class="lede">Check the monthly payment, and how much extra the interest adds, before you borrow.</p>
+<section class="calc" aria-label="Calculator">
+<form data-calc="emi" novalidate>
+<div class="field">
+<label for="loan">Loan amount</label>
+<div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="loan" data-key="loan" value="1000000" min="50000" step="50000"></div>
+<input type="range" data-for="loan" min="50000" max="20000000" step="50000" value="1000000" aria-label="Loan amount slider">
+</div><div class="field">
+<label for="years">Loan period</label>
+<div class="input-row"><input type="number" inputmode="decimal" id="years" data-key="years" value="10" min="1" step="1"><span class="affix">years</span></div>
+<input type="range" data-for="years" min="1" max="30" step="1" value="10" aria-label="Loan period slider">
+</div><div class="field">
+<label for="rate">Interest rate a year</label>
+<div class="input-row"><input type="number" inputmode="decimal" id="rate" data-key="rate" value="9" min="5" step="0.25"><span class="affix">%</span></div>
+<input type="range" data-for="rate" min="5" max="24" step="0.25" value="9" aria-label="Interest rate a year slider">
+</div>
+</form>
+<div data-out aria-live="polite"></div>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>For learning, not advice. Nothing here is investment, tax or legal advice, and no product or stock is recommended. Returns are never guaranteed. <a href="disclaimer.html">Read the full note</a>.</p>
+<div class="links"><a href="https://x.com/iamsantoshmali">@iamsantoshmali on X</a><a href="about.html">About</a><a href="disclaimer.html">Disclaimer</a></div>
+</div></footer>
+<script src="calc.js" defer></script>
+</body>
+</html>

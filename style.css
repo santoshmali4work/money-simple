@@ -1,0 +1,131 @@
+:root {
+  --paper: #f3f5fa;
+  --paper-2: #e9edf6;
+  --ink: #14213d;
+  --pencil: #5b6478;
+  --rule: #cfd6e6;
+  --red: #c23b3b;
+  --mark: #ffd23f;
+  --focus: #1b5fd1;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* the ledger margin */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  width: 2px;
+  background: var(--red);
+  opacity: 0.55;
+}
+
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem 0 2.25rem; }
+
+/* header */
+.site-head { padding: 1.1rem 0 0.9rem; border-bottom: 1px solid var(--rule); }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1.5rem; }
+.brand { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-decoration: none; }
+.brand span { color: var(--red); }
+.nav { display: flex; gap: 1.1rem; font-size: 0.98rem; }
+.nav a { text-decoration: none; color: var(--pencil); padding: 0.2rem 0; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+
+/* type */
+h1 { font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; margin: 2.2rem 0 0.8rem; }
+h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; margin: 2.6rem 0 0.7rem; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 1.6rem 0 0.4rem; }
+p { margin: 0 0 1rem; }
+.lede { font-size: 1.2rem; color: var(--pencil); max-width: 34rem; }
+.small { font-size: 0.9rem; color: var(--pencil); }
+
+/* ruled lists: calculators and guides */
+.ruled { list-style: none; margin: 0.6rem 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.ruled li { border-bottom: 1px solid var(--rule); }
+.ruled a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.85rem 0; text-decoration: none; }
+.ruled a:hover .what { text-decoration: underline; }
+.ruled .what { font-weight: 700; }
+.ruled .why { display: block; color: var(--pencil); font-size: 0.95rem; font-weight: 400; }
+.ruled .go { color: var(--pencil); white-space: nowrap; font-size: 0.95rem; }
+
+/* calculator form */
+.calc { margin: 1.4rem 0 0; }
+.calc.out-first { display: flex; flex-direction: column-reverse; }
+.calc.out-first .statement { margin-top: 0; margin-bottom: 1.4rem; }
+.calc.out-first .note { margin-bottom: 0.4rem; }
+.field { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+.field label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.field .hint { display: block; font-weight: 400; color: var(--pencil); font-size: 0.9rem; }
+.input-row { display: flex; align-items: center; gap: 0.5rem; }
+.input-row .affix { color: var(--pencil); font-size: 1.05rem; min-width: 0.9rem; }
+.input-row input[type="number"], .input-row select {
+  font: inherit; font-size: 1.15rem; font-variant-numeric: tabular-nums;
+  color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 2px;
+  padding: 0.5rem 0.6rem; width: 9.5rem; min-height: 2.75rem;
+}
+.input-row select { width: 100%; max-width: 22rem; }
+input[type="range"] { width: 100%; margin: 0.7rem 0 0.1rem; accent-color: var(--ink); height: 1.6rem; }
+
+/* the statement */
+.statement { margin: 1.6rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.statement .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
+.statement dt { color: var(--pencil); }
+.statement dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.statement .total { background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%); border-bottom: 6px double var(--ink); padding: 0.8rem 0.5rem; margin: 0 -0.5rem; }
+.statement .total dt { color: var(--ink); font-weight: 700; }
+.statement .total dd { font-size: 1.55rem; letter-spacing: -0.02em; }
+.statement .words { display: block; font-size: 0.85rem; font-weight: 400; color: var(--pencil); }
+.statement .total .words { color: var(--ink); }
+.note { margin-top: 1rem; font-size: 0.92rem; color: var(--pencil); }
+.msg { color: var(--red); font-weight: 600; margin: 1rem 0 0; }
+
+/* buttons and calls to action */
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.2rem 0 0; }
+.btn { display: inline-block; font-weight: 700; text-decoration: none; padding: 0.7rem 1.1rem; border: 2px solid var(--ink); border-radius: 2px; min-height: 2.75rem; }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: #22345f; }
+.btn.line:hover { background: var(--paper-2); }
+
+/* guides */
+.article { font-family: var(--text); font-size: 1.15rem; line-height: 1.7; }
+.article h1, .article h2, .article h3, .article .small, .article .statement, .article .btn { font-family: var(--display); }
+.article h2 { margin-top: 2.2rem; }
+.article ul, .article ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+.article li { margin-bottom: 0.4rem; }
+.article .statement { font-size: 1.02rem; }
+.aside { border-left: 3px solid var(--ink); padding: 0.1rem 0 0.1rem 1rem; margin: 1.4rem 0; font-family: var(--display); font-size: 1rem; }
+
+/* footer */
+.site-foot { margin-top: 4rem; padding: 1.4rem 0 2.4rem; border-top: 1px solid var(--ink); font-size: 0.92rem; color: var(--pencil); }
+.site-foot p { margin: 0 0 0.6rem; max-width: 36rem; }
+.site-foot .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+
+@media (min-width: 760px) {
+  body::before { left: calc(50% - 22rem - 1.2rem); }
+  .wrap { padding-left: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
