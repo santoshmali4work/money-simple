@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Money Simple",
+  "short_name": "Money Simple",
+  "description": "Simple money calculators and practical financial guides.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f8f3",
+  "theme_color": "#176b50",
+  "icons": [
+    {
+      "src": "/money-simple-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
