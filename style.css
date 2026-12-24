@@ -342,3 +342,15 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
     margin-bottom: 1.35rem;
   }
 }
+
+
+/* Simple, lightweight guide illustrations */
+.guide-illustration {
+  margin: .2rem 0 1.7rem; padding: .55rem; overflow: hidden;
+  border: 1px solid var(--rule); border-radius: 1.15rem; background: #f3f7f2;
+}
+.guide-illustration svg { display: block; width: 100%; height: auto; }
+.guide-illustration figcaption {
+  padding: .25rem .65rem .45rem; color: var(--pencil);
+  font: .82rem/1.5 var(--display); text-align: center;
+}
