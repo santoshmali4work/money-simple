@@ -117,8 +117,10 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   .brand { font-size: 1.05rem; }
   .nav { width: 100%; justify-content: space-between; gap: .15rem; }
   .nav a { padding: .35rem .55rem; font-size: .88rem; }
-  main.wrap { padding-top: 2rem; }
-  h1 { margin-top: .5rem; }
+  main.wrap { padding-top: 1.35rem; }
+  h1 { margin-top: .35rem; }
+  .ruled a { padding-right: 3.75rem; }
+  .ruled .go { flex-shrink: 0; }
   .statement { padding: .75rem; }
   .statement .row { gap: .65rem; }
   .statement dt { max-width: 58%; }
