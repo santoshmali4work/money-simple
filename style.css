@@ -314,3 +314,31 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   .tool-card { min-height: 0; }
   .guide-card, .calculator-card { min-height: 0; padding: 1rem; }
 }
+
+
+/* Clearer guide detail-page title hierarchy */
+.article > .eyebrow {
+  margin-bottom: .75rem;
+}
+.article > h1 {
+  max-width: 24ch;
+  margin: .2rem 0 .8rem;
+  font-size: clamp(2rem, 5.2vw, 3.45rem);
+  line-height: 1.12;
+  letter-spacing: -.05em;
+}
+.article > .small {
+  margin: 0 0 1.6rem;
+  font-family: var(--display);
+  font-size: .86rem;
+}
+@media (max-width: 520px) {
+  .article > h1 {
+    max-width: 22ch;
+    font-size: clamp(1.9rem, 7.5vw, 2.45rem);
+    line-height: 1.14;
+  }
+  .article > .small {
+    margin-bottom: 1.35rem;
+  }
+}
