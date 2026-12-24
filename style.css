@@ -287,6 +287,8 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
 .tool-card:nth-child(4n+3) .tool-icon { background: #fbefdc; color: #9a6b24; }
 .tool-card:nth-child(4n) .tool-icon { background: #f5e8ef; color: #94516e; }
 .tool-card .card-link { display: inline-flex; align-items: center; gap: .35rem; }
+.guide-grid { list-style: none; padding: 0; }
+.guide-grid > li { min-width: 0; }
 .guide-grid, .calculator-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .85rem; margin: 1.2rem 0 0;
