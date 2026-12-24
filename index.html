@@ -3,61 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Money Simple: money maths in plain rupees</title>
-<meta name="description" content="Free calculators and plain guides on SIP, EMI, FD, emergency funds and inflation, for young Indians.">
-<meta property="og:title" content="Money Simple: money maths in plain rupees">
-<meta property="og:description" content="Free calculators and plain guides on SIP, EMI, FD, emergency funds and inflation, for young Indians.">
+<meta name="theme-color" content="#f5f7f4">
+<title>Money Simple | Clear money calculators for everyday decisions</title>
+<meta name="description" content="Make everyday money decisions clearer with free SIP, EMI, FD, emergency fund and inflation calculators, plus plain-English guides for India.">
+<meta property="og:title" content="Money Simple | Clear money calculators">
+<meta property="og:description" content="Free money calculators and straightforward guides. Try the numbers before you decide.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="index.html"><span>₹</span> Money Simple</a>
-<nav class="nav" aria-label="Main"><a href="calculators.html">Calculators</a><a href="guides.html">Guides</a><a href="about.html">About</a></nav>
+<a class="brand" href="index.html" aria-label="Money Simple home"><span aria-hidden="true">₹</span> Money Simple</a>
+<nav class="nav" aria-label="Main navigation"><a href="calculators.html">Calculators</a><a href="guides.html">Guides</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
+<section class="hero" aria-labelledby="page-title">
+<p class="eyebrow">A little more clarity with money</p>
+<h1 id="page-title">Make your money decisions with <span>clearer numbers.</span></h1>
+<p class="lede">Simple calculators and practical guides for everyday money questions. No jargon, no product pitches — just numbers you can understand.</p>
+<div class="actions"><a class="btn solid" href="calculators.html">Explore all calculators</a><a class="btn line" href="guides.html">Read simple guides</a></div>
+</section>
 
-<h1>Money maths in plain rupees.</h1>
-<p class="lede">Try the numbers before you decide. Change a figure under the statement and it updates as you type.</p>
-
-<section class="calc out-first" aria-label="Calculator">
+<section class="featured" aria-labelledby="sip-title">
+<div class="section-intro"><p class="eyebrow">Try a quick calculation</p><h2 id="sip-title">What could a monthly SIP grow to?</h2><p>Change the numbers and see how time and assumed returns affect the estimate.</p></div>
+<section class="calc out-first" aria-label="SIP calculator">
 <form data-calc="sip" novalidate>
 <div class="field">
 <label for="h-m">Invest each month</label>
 <div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="h-m" data-key="monthly" value="5000" min="500" step="500"></div>
-<input type="range" data-for="h-m" min="500" max="100000" step="500" value="5000" aria-label="Invest each month slider">
+<input type="range" data-for="h-m" min="500" max="100000" step="500" value="5000" aria-label="Monthly investment slider">
 </div><div class="field">
-<label for="h-y">For how many years</label>
+<label for="h-y">Investment period</label>
 <div class="input-row"><input type="number" inputmode="decimal" id="h-y" data-key="years" value="20" min="1" step="1"><span class="affix">years</span></div>
-<input type="range" data-for="h-y" min="1" max="40" step="1" value="20" aria-label="For how many years slider">
+<input type="range" data-for="h-y" min="1" max="40" step="1" value="20" aria-label="Investment period slider">
 </div><div class="field">
-<label for="h-r">Yearly return you assume<span class="hint">A guess, not a promise. Try 8 to see a cautious case.</span></label>
+<label for="h-r">Assumed yearly return<span class="hint">An illustration, not a promise. Try different rates to understand the range.</span></label>
 <div class="input-row"><input type="number" inputmode="decimal" id="h-r" data-key="rate" value="12" min="1" step="0.5"><span class="affix">%</span></div>
-<input type="range" data-for="h-r" min="1" max="20" step="0.5" value="12" aria-label="Yearly return you assume slider">
+<input type="range" data-for="h-r" min="1" max="20" step="0.5" value="12" aria-label="Assumed yearly return slider">
 </div>
 </form>
 <div data-out aria-live="polite"></div>
 </section>
-<div class="actions"><a class="btn line" href="sip-calculator.html">Open the full SIP calculator</a></div>
+<p class="fine-print">Illustrative calculation only. Actual investment returns vary and can be negative. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<div class="actions"><a class="btn line" href="sip-calculator.html">See the full SIP calculator</a></div>
+</section>
 
-<h2>All calculators</h2>
-<ul class="ruled"><li><a href="sip-calculator.html"><span><span class="what">SIP calculator</span><span class="why">What a monthly investment could grow to over the years.</span></span><span class="go">Open</span></a></li><li><a href="emi-calculator.html"><span><span class="what">EMI calculator</span><span class="why">The monthly payment and total interest on a loan.</span></span><span class="go">Open</span></a></li><li><a href="fd-calculator.html"><span><span class="what">FD calculator</span><span class="why">What a fixed deposit pays at maturity.</span></span><span class="go">Open</span></a></li><li><a href="emergency-fund-calculator.html"><span><span class="what">Emergency fund calculator</span><span class="why">How much cash to keep aside, and how long it takes to build.</span></span><span class="go">Open</span></a></li><li><a href="inflation-calculator.html"><span><span class="what">Inflation calculator</span><span class="why">What things will cost later, and what your money will buy.</span></span><span class="go">Open</span></a></li></ul>
+<section aria-labelledby="tools-title">
+<div class="section-intro"><p class="eyebrow">Free tools</p><h2 id="tools-title">Start with the question you have.</h2><p>Quick, browser-based calculators. Your inputs stay on your device.</p></div>
+<div class="tool-grid">
+<a class="tool-card" href="sip-calculator.html"><span class="tool-icon" aria-hidden="true">↗</span><span class="what">SIP calculator</span><span class="why">Explore how monthly investing, time and assumed returns interact.</span><span class="card-link">Calculate <span aria-hidden="true">→</span></span></a>
+<a class="tool-card" href="emi-calculator.html"><span class="tool-icon" aria-hidden="true">⌂</span><span class="what">EMI calculator</span><span class="why">Estimate monthly loan payments and total interest.</span><span class="card-link">Calculate <span aria-hidden="true">→</span></span></a>
+<a class="tool-card" href="fd-calculator.html"><span class="tool-icon" aria-hidden="true">◷</span><span class="what">FD calculator</span><span class="why">Estimate a fixed deposit's maturity value.</span><span class="card-link">Calculate <span aria-hidden="true">→</span></span></a>
+<a class="tool-card" href="emergency-fund-calculator.html"><span class="tool-icon" aria-hidden="true">＋</span><span class="what">Emergency fund</span><span class="why">Set a cash buffer target and estimate how long it may take.</span><span class="card-link">Calculate <span aria-hidden="true">→</span></span></a>
+<a class="tool-card" href="inflation-calculator.html"><span class="tool-icon" aria-hidden="true">⌁</span><span class="what">Inflation calculator</span><span class="why">See how prices and purchasing power may change over time.</span><span class="card-link">Calculate <span aria-hidden="true">→</span></span></a>
+</div>
+</section>
 
-<h2>Guides</h2>
-<ul class="ruled"><li><a href="guide-emergency-fund.html"><span><span class="what">How much emergency fund do you need?</span><span class="why">A simple number to aim for, where to keep it and how to build it.</span></span><span class="go">Open</span></a></li><li><a href="guide-sip-basics.html"><span><span class="what">SIP basics: what it is and how it grows</span><span class="why">Small monthly amounts, time and what can go wrong.</span></span><span class="go">Open</span></a></li><li><a href="guide-direct-vs-regular.html"><span><span class="what">Direct vs regular mutual funds</span><span class="why">Why a 1% difference in cost matters over twenty years.</span></span><span class="go">Open</span></a></li></ul>
+<section class="guide-strip" aria-labelledby="guides-title">
+<div class="section-intro"><p class="eyebrow">Learn at your pace</p><h2 id="guides-title">Money concepts, without the jargon.</h2><p>Short, practical explainers to help you understand the basics.</p></div>
+<ul class="ruled">
+<li><a href="guide-emergency-fund.html"><span><span class="what">How much emergency fund do you need?</span><span class="why">Choose a sensible cash buffer and build it steadily.</span></span><span class="go">Read →</span></a></li>
+<li><a href="guide-sip-basics.html"><span><span class="what">SIP basics: what it is and how it grows</span><span class="why">Understand monthly investing, compounding and risk.</span></span><span class="go">Read →</span></a></li>
+<li><a href="guide-direct-vs-regular.html"><span><span class="what">Direct vs regular mutual funds</span><span class="why">Understand the difference in costs and what it means.</span></span><span class="go">Read →</span></a></li>
+</ul>
+<div class="actions"><a class="btn line" href="guides.html">Browse all guides</a></div>
+</section>
 
-<h2>Short tips, every day</h2>
-<p>I post one idea a day on X, in simple words, with rupee examples.</p>
-<div class="actions"><a class="btn solid" href="https://x.com/iamsantoshmali">Follow @iamsantoshmali on X</a></div>
-
+<section class="social-note">
+<div><p class="eyebrow">One useful idea at a time</p><h2>Small lessons. Clear examples.</h2><p>Follow along on X for short, everyday money explainers.</p></div>
+<div class="actions"><a class="btn solid" href="https://x.com/iamsantoshmali" target="_blank" rel="noopener noreferrer">Follow @iamsantoshmali</a></div>
+</section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For learning, not advice. Nothing here is investment, tax or legal advice, and no product or stock is recommended. Returns are never guaranteed. <a href="disclaimer.html">Read the full note</a>.</p>
-<div class="links"><a href="https://x.com/iamsantoshmali">@iamsantoshmali on X</a><a href="about.html">About</a><a href="disclaimer.html">Disclaimer</a></div>
+<div class="links"><a href="https://x.com/iamsantoshmali" target="_blank" rel="noopener noreferrer">@iamsantoshmali on X</a><a href="about.html">About</a><a href="disclaimer.html">Disclaimer</a></div>
 </div></footer>
 <script src="calc.js" defer></script>
 </body>
