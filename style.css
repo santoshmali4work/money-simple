@@ -164,6 +164,10 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   .tool-card { min-height: 0; padding: 1rem; }
   .social-note { align-items: flex-start; flex-direction: column; }
 }
+@media (max-width: 520px) {
+  .hero { padding-bottom: 1.35rem; }
+  .hero .lede { padding-right: 3.25rem; }
+}
 @media (min-width: 760px) {
   .hero { padding-top: 2rem; padding-bottom: 3rem; }
   .featured { padding: 2rem; }
