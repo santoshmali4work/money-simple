@@ -273,3 +273,84 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
     padding-inline: .65rem;
   }
 }
+
+
+/* Friendly fintech card system */
+.tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.tool-card {
+  position: relative; min-height: 13rem; padding: 1.25rem;
+  border-radius: 1.2rem; box-shadow: 0 8px 24px rgba(23,43,37,.045);
+}
+.tool-card .tool-icon { width: 2.7rem; height: 2.7rem; border-radius: .9rem; font-size: 1.35rem; }
+.tool-card:nth-child(4n+1) .tool-icon { background: #e2f0e6; color: #176b50; }
+.tool-card:nth-child(4n+2) .tool-icon { background: #e5edfb; color: #385e9b; }
+.tool-card:nth-child(4n+3) .tool-icon { background: #fbefdc; color: #9a6b24; }
+.tool-card:nth-child(4n) .tool-icon { background: #f5e8ef; color: #94516e; }
+.tool-card .card-link { display: inline-flex; align-items: center; gap: .35rem; }
+.guide-grid { list-style: none; padding: 0; }
+.guide-grid > li { min-width: 0; }
+.guide-grid, .calculator-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem; margin: 1.2rem 0 0;
+}
+.guide-card, .calculator-card {
+  display: flex; flex-direction: column; gap: .35rem; min-height: 8.5rem;
+  padding: 1.1rem 1.2rem; border: 1px solid var(--rule); border-radius: 1.05rem;
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.guide-card:hover, .calculator-card:hover {
+  color: var(--ink); border-color: #a9c5b1; transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(23,43,37,.065);
+}
+.guide-card .what, .calculator-card .what { font-weight: 750; letter-spacing: -.02em; }
+.guide-card .why, .calculator-card .why { color: var(--pencil); font-size: .88rem; line-height: 1.5; }
+.guide-card .go, .calculator-card .go { margin-top: auto; padding-top: .35rem; color: var(--green); font-size: .86rem; font-weight: 750; }
+@media (max-width: 760px) {
+  .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .tool-grid, .guide-grid, .calculator-grid { grid-template-columns: 1fr; }
+  .tool-card { min-height: 0; }
+  .guide-card, .calculator-card { min-height: 0; padding: 1rem; }
+}
+
+
+/* Clearer guide detail-page title hierarchy */
+.article > .eyebrow {
+  margin-bottom: .75rem;
+}
+.article > h1 {
+  max-width: 24ch;
+  margin: .2rem 0 .8rem;
+  font-size: clamp(2rem, 5.2vw, 3.45rem);
+  line-height: 1.12;
+  letter-spacing: -.05em;
+}
+.article > .small {
+  margin: 0 0 1.6rem;
+  font-family: var(--display);
+  font-size: .86rem;
+}
+@media (max-width: 520px) {
+  .article > h1 {
+    max-width: 22ch;
+    font-size: clamp(1.9rem, 7.5vw, 2.45rem);
+    line-height: 1.14;
+  }
+  .article > .small {
+    margin-bottom: 1.35rem;
+  }
+}
+
+
+/* Simple, lightweight guide illustrations */
+.guide-illustration {
+  margin: .2rem 0 1.7rem; padding: .55rem; overflow: hidden;
+  border: 1px solid var(--rule); border-radius: 1.15rem; background: #f3f7f2;
+}
+.guide-illustration svg { display: block; width: 100%; height: auto; }
+.guide-illustration figcaption {
+  padding: .25rem .65rem .45rem; color: var(--pencil);
+  font: .82rem/1.5 var(--display); text-align: center;
+}
