@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "Money Simple",
-  "short_name": "Money Simple",
+  "short_name": "MoneySimple",
   "description": "Simple money calculators and practical financial guides.",
   "start_url": "/",
   "scope": "/",
