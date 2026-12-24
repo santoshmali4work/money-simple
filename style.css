@@ -81,7 +81,7 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
 .ruled { list-style: none; margin: .8rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .ruled li { border-bottom: 1px solid var(--rule); }
 .ruled a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem .15rem; color: var(--ink); text-decoration: none; }
-.ruled a:hover .what { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.ruled a:hover .what { color: var(--green); text-decoration: none; }
 .ruled .what { font-weight: 700; }
 .ruled .why { display: block; color: var(--pencil); font-size: .9rem; font-weight: 400; margin-top: .15rem; }
 .ruled .go { color: var(--green); white-space: nowrap; font-size: .88rem; font-weight: 650; }
