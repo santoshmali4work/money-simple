@@ -228,3 +228,48 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
  .hero-art { min-height: 19rem; }
  .art-caption { right: -.1rem; }
 }
+
+
+/* Extra breathing room for compact laptops, tablets, and phones */
+@media (max-width: 900px) {
+  .hero-modern {
+    grid-template-columns: 1fr;
+    gap: .6rem;
+    min-height: 0;
+  }
+  .hero-modern .hero-copy {
+    max-width: 42rem;
+  }
+  .hero-art {
+    width: min(100%, 34rem);
+    min-height: 21rem;
+    margin-inline: auto;
+  }
+  .calc:not(.out-first),
+  .calc.out-first {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .calc:not(.out-first) [data-out] {
+    position: static;
+    width: 100%;
+  }
+  .calc.out-first .statement {
+    order: -1;
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .site-head .wrap {
+    align-items: center;
+  }
+  .nav {
+    justify-content: flex-start;
+    gap: .25rem;
+  }
+  .nav a {
+    font-size: .9rem;
+    padding-inline: .65rem;
+  }
+}
