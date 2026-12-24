@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="150" fill="#176b50"/>
-  <path d="M190 137h154l-13 43H253c20 13 33 31 38 54h55l-13 43h-42c-8 42-39 72-91 88l112 110h-68L131 347v-43h47c38 0 62-9 72-27H131l13-43h105c-8-27-32-42-73-42h-58l13-55h59z" fill="#fff"/>
+  <rect width="512" height="512" rx="176" fill="#176b50"/>
+  <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
+        fill="#ffffff" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+        font-size="292" font-weight="800">₹</text>
 </svg>
