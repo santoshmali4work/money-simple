@@ -418,3 +418,28 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   .art-caption strong { font-size: .76rem; }
   .art-caption small { font-size: .7rem; }
 }
+
+
+/* Match the lower caption to the upper growth-label pill on mobile too */
+@media (max-width: 900px) {
+  .art-caption {
+    align-items: center;
+    gap: .55rem;
+    padding: .65rem .85rem;
+    border: 1px solid #dce9df;
+    border-radius: 999px;
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 8px 25px rgba(23,43,37,.07);
+  }
+  .art-caption .caption-icon {
+    flex: 0 0 .5rem;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: #58a976;
+    color: transparent;
+    font-size: 0;
+  }
+  .art-caption strong { font-size: .76rem; }
+  .art-caption small { font-size: .7rem; }
+}
