@@ -11,7 +11,7 @@
   "theme_color": "#176b50",
   "icons": [
     {
-      "src": "/money-simple-icon.svg",
+      "src": "/money-simple-share-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
