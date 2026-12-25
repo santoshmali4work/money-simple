@@ -384,3 +384,11 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
     bottom: 4rem;
   }
 }
+
+
+/* Slightly lower the caption card on desktop without changing its horizontal placement */
+@media (min-width: 901px) {
+  .art-caption {
+    transform: translateY(.65rem);
+  }
+}
