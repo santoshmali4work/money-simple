@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STP calculator | Money Simple</title>
+<meta name="description" content="Estimate how a systematic transfer plan could move money between mutual fund schemes over time.">
+<link rel="canonical" href="https://money-simple.vercel.app/stp-calculator.html">
+<meta property="og:url" content="https://money-simple.vercel.app/stp-calculator.html">
+<meta property="og:title" content="STP calculator | Money Simple">
+<meta property="og:description" content="Estimate source and target fund balances during a systematic transfer plan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span>₹</span> Money Simple</a>
+<nav class="nav" aria-label="Main"><a href="calculators.html" aria-current="page">Calculators</a><a href="guides.html">Guides</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<h1>STP calculator</h1>
+<p class="lede">Estimate how a lump sum could move gradually from a source mutual fund scheme to a target scheme. Read <a href="guide-stp.html">STP basics</a> to understand how it works.</p>
+<section class="calc" aria-label="STP calculator">
+<form data-calc="stp" novalidate>
+<div class="field">
+<label for="corpus">Initial source investment</label>
+<div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="corpus" data-key="corpus" value="1000000" min="10000" max="100000000" step="10000"></div>
+<input type="range" data-for="corpus" min="10000" max="10000000" step="10000" value="1000000" aria-label="Initial source investment slider">
+</div>
+<div class="field">
+<label for="transfer">Monthly transfer amount</label>
+<div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="transfer" data-key="transfer" value="25000" min="500" max="1000000" step="500"></div>
+<input type="range" data-for="transfer" min="500" max="250000" step="500" value="25000" aria-label="Monthly transfer amount slider">
+</div>
+<div class="field">
+<label for="years">Transfer period</label>
+<div class="input-row"><input type="number" inputmode="decimal" id="years" data-key="years" value="3" min="1" max="40" step="1"><span class="affix">years</span></div>
+<input type="range" data-for="years" min="1" max="40" step="1" value="3" aria-label="Transfer period slider">
+</div>
+<div class="field">
+<label for="sourceRate">Assumed yearly return on source scheme<span class="hint">Illustrative only. The source scheme's value can fall.</span></label>
+<div class="input-row"><input type="number" inputmode="decimal" id="sourceRate" data-key="sourceRate" value="5" min="-50" max="50" step="0.5"><span class="affix">%</span></div>
+<input type="range" data-for="sourceRate" min="-20" max="20" step="0.5" value="5" aria-label="Source scheme assumed yearly return slider">
+</div>
+<div class="field">
+<label for="targetRate">Assumed yearly return on target scheme<span class="hint">Try different rates, including negative ones, to see how estimates change.</span></label>
+<div class="input-row"><input type="number" inputmode="decimal" id="targetRate" data-key="targetRate" value="10" min="-50" max="50" step="0.5"><span class="affix">%</span></div>
+<input type="range" data-for="targetRate" min="-20" max="20" step="0.5" value="10" aria-label="Target scheme assumed yearly return slider">
+</div>
+</form>
+<div data-out aria-live="polite"></div>
+</section>
+<p class="fine-print">Illustrative estimate only. It assumes monthly returns remain constant and transfers happen at month-end. Actual NAVs fluctuate. Tax, exit load, fees and fund-house rules are not included. An STP does not guarantee a profit or protect capital.</p>
+<div class="actions"><a class="btn line" href="calculators.html">All calculators</a><a class="btn line" href="guide-stp.html">Read STP guide</a></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>For learning, not advice. Nothing here is investment, tax or legal advice, and no product or stock is recommended. Returns are never guaranteed. <a href="disclaimer.html">Read the full note</a>.</p>
+<div class="links"><a href="https://x.com/iamsantoshmali"> @iamsantoshmali on X</a><a href="about.html">About</a><a href="disclaimer.html">Disclaimer</a></div>
+</div></footer>
+<script src="calc.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
