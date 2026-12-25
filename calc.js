@@ -49,6 +49,41 @@
       }
       return { rows: rows, note: note };
     },
+    stp: function (v) {
+      var source = v.corpus, target = 0, transferred = 0;
+      var months = Math.round(v.years * 12);
+      var sourceMonthly = Math.pow(1 + v.sourceRate / 100, 1 / 12) - 1;
+      var targetMonthly = Math.pow(1 + v.targetRate / 100, 1 / 12) - 1;
+      for (var month = 0; month < months; month++) {
+        source *= 1 + sourceMonthly;
+        target *= 1 + targetMonthly;
+        var amount = Math.min(v.transfer, Math.max(0, source));
+        source -= amount;
+        target += amount;
+        transferred += amount;
+      }
+      var total = source + target;
+      return { rows: [["Initial source investment", v.corpus], ["Total transferred", transferred], ["Estimated source balance", source], ["Estimated target balance", target], ["Combined estimated value", total, true]],
+        note: "Assumes monthly returns at the effective rate equivalent to the annual assumptions, with transfers at month-end. Transfers stop if the source balance is exhausted. Tax, exit load, fees and fund-house rules are not included. Actual NAVs fluctuate." };
+    },
+    swp: function (v) {
+      var balance = v.investment, withdrawn = 0, months = Math.round(v.years * 12), monthsPaid = 0;
+      var monthly = Math.pow(1 + v.rate / 100, 1 / 12) - 1;
+      for (var month = 0; month < months && balance > 0.005; month++) {
+        balance *= 1 + monthly;
+        var payout = Math.min(v.withdrawal, Math.max(0, balance));
+        balance -= payout;
+        withdrawn += payout;
+        if (payout > 0) monthsPaid++;
+      }
+      var depleted = balance <= 0.005;
+      if (depleted) balance = 0;
+      var rows = [["Initial investment", v.investment], ["Total withdrawals", withdrawn], ["Estimated remaining balance", balance, true]];
+      var note = "Assumes monthly returns at the effective rate equivalent to the annual assumption, with withdrawals at month-end. Tax, exit load, fees and inflation are not included. An SWP redeems units; it is not guaranteed income.";
+      if (depleted && monthsPaid < months) note += " The investment was exhausted before the selected period ended; the estimate shows only the withdrawals that could be made.";
+      else if (depleted) note += " The balance is approximately exhausted by the end of the selected period.";
+      return { rows: rows, note: note };
+    },
     inflation: function (v) {
       var future = v.cost * Math.pow(1 + v.rate / 100, v.years);
       var worth = v.cost / Math.pow(1 + v.rate / 100, v.years);
