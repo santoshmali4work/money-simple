@@ -492,3 +492,20 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   body:has(.hero-modern) .guide-grid { gap: .7rem; }
   body:has(.hero-modern) .social-note { margin-top: 3rem; border-radius: 1.1rem; }
 }
+
+/* Mobile card browsing refinement — preserve all existing copy */
+@media (min-width: 381px) and (max-width: 620px) {
+  body:has(.hero-modern) .tool-grid,
+  body:has(.hero-modern) .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem;
+  }
+  body:has(.hero-modern) .tool-card {
+    min-height: 12.5rem;
+    padding: 1rem;
+  }
+  body:has(.hero-modern) .guide-card {
+    min-height: 9rem;
+    padding: .95rem;
+  }
+}
