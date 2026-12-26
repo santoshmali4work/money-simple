@@ -30,7 +30,17 @@
 </div>
 <section class="investment-panel" id="panel-sip" role="tabpanel" aria-labelledby="tab-sip">
 <h2>SIP calculator</h2>
-<p class="lede">See what a regular monthly investment could become. Read <a href="guide-sip-basics.html">SIP basics</a> first if the word is new.</p>
+<p class="lede">See what a regular monthly investment could become.</p>
+<div class="investment-explainer">
+<h3>What is a SIP?</h3>
+<p>A Systematic Investment Plan (SIP) is a way to invest a fixed amount in a mutual fund at regular intervals, usually every month. It is not a separate investment product; it is a disciplined way to invest in a mutual fund.</p>
+<h3>How does it work?</h3>
+<ul><li>You choose a mutual fund and an amount you can comfortably invest.</li><li>Your chosen amount is invested on a scheduled date, buying units at that day's applicable NAV.</li><li>When the market is lower, the same amount buys more units; when it is higher, it buys fewer.</li><li>Over time, your investment may benefit from compounding, but returns are not guaranteed.</li></ul>
+<h3>What this calculator shows</h3>
+<p>Enter your monthly investment, optional annual increase, investment period and assumed annual return. The estimate shows how much you invest and the possible future value under that constant-return assumption. Actual mutual fund returns fluctuate and can be negative.</p>
+<h3>Things to keep in mind</h3>
+<p>A SIP does not prevent losses or guarantee profit. Choose an amount you can continue through market declines, match the fund to your time horizon and risk tolerance, and avoid investing money you need in the near term. <a href="guide-sip-basics.html">Read the complete SIP guide</a>.</p>
+</div>
 <section class="calc" aria-label="SIP calculator">
 <form data-calc="sip" novalidate>
 <div class="field"><label for="sip-monthly">Invest each month</label><div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="sip-monthly" data-key="monthly" value="5000" min="500" max="100000" step="500"></div><input type="range" data-for="sip-monthly" min="500" max="100000" step="500" value="5000" aria-label="Invest each month slider"></div>
@@ -42,7 +52,17 @@
 </section>
 <section class="investment-panel" id="panel-stp" role="tabpanel" aria-labelledby="tab-stp" hidden>
 <h2>STP calculator</h2>
-<p class="lede">Estimate how a lump sum could move gradually from a source mutual fund scheme to a target scheme. Read <a href="guide-stp.html">STP basics</a> to understand how it works.</p>
+<p class="lede">Estimate how a lump sum could move gradually from a source mutual fund scheme to a target scheme.</p>
+<div class="investment-explainer">
+<h3>What is an STP?</h3>
+<p>A Systematic Transfer Plan (STP) is a mutual fund facility that transfers a chosen amount at regular intervals from one scheme (the source scheme) to another scheme (the target scheme), usually within the same mutual fund house.</p>
+<h3>How does it work?</h3>
+<ul><li>You invest a lump sum in a source scheme.</li><li>You choose the transfer amount, frequency and duration, subject to the fund house's rules.</li><li>At each scheduled date, units in the source scheme are redeemed and the proceeds are used to buy units in the target scheme.</li><li>The target scheme then moves with its own market performance.</li></ul>
+<h3>Why do investors use an STP?</h3>
+<p>An STP can help move a lump sum gradually into another scheme instead of investing it all at once. It creates a planned transfer schedule, but does not remove market risk, guarantee a better entry price or assure a profit.</p>
+<h3>Risks, tax and charges</h3>
+<p>Both source and target schemes can fall in value. Each transfer generally involves a redemption from the source scheme, so capital-gains tax and exit load may apply depending on the scheme and applicable rules. Transfer frequency, minimum amounts and processing rules vary by fund house. <a href="guide-stp.html">Read the complete STP guide</a>.</p>
+</div>
 <section class="calc" aria-label="STP calculator">
 <form data-calc="stp" novalidate>
 <div class="field"><label for="stp-corpus">Initial source investment</label><div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="stp-corpus" data-key="corpus" value="1000000" min="10000" max="100000000" step="10000"></div><input type="range" data-for="stp-corpus" min="10000" max="100000000" step="10000" value="1000000" aria-label="Initial source investment slider"></div>
@@ -57,7 +77,17 @@
 </section>
 <section class="investment-panel" id="panel-swp" role="tabpanel" aria-labelledby="tab-swp" hidden>
 <h2>SWP calculator</h2>
-<p class="lede">Estimate how regular withdrawals may affect your mutual fund balance. Read <a href="guide-swp.html">SWP basics</a> to understand the risks.</p>
+<p class="lede">Estimate how regular withdrawals may affect your mutual fund balance.</p>
+<div class="investment-explainer">
+<h3>What is an SWP?</h3>
+<p>A Systematic Withdrawal Plan (SWP) is a mutual fund facility that lets you withdraw a chosen amount at regular intervals, such as monthly or quarterly. The fund house redeems units from your investment and transfers the proceeds to your registered bank account, subject to its rules.</p>
+<h3>How does it work?</h3>
+<ul><li>You hold units in a mutual fund scheme.</li><li>You choose a withdrawal amount and frequency, subject to scheme minimums and your available balance.</li><li>On each scheduled date, the fund house redeems enough units at the applicable NAV to meet the withdrawal.</li><li>Your remaining units stay invested and continue to be affected by the scheme's performance.</li></ul>
+<h3>Is an SWP the same as interest?</h3>
+<p>No. An SWP is not interest, a dividend or a guaranteed pension. It is a withdrawal of your investment through the sale of units. Your withdrawal may include your original capital as well as gains.</p>
+<h3>Risks, tax and charges</h3>
+<p>High withdrawals or poor market returns can reduce your balance and may eventually exhaust it. Market falls early in the withdrawal period can make this worse, and inflation can reduce the purchasing power of a fixed withdrawal. Each instalment is generally a redemption; tax on gains and exit load may apply depending on the scheme and applicable rules. <a href="guide-swp.html">Read the complete SWP guide</a>.</p>
+</div>
 <section class="calc" aria-label="SWP calculator">
 <form data-calc="swp" novalidate>
 <div class="field"><label for="swp-investment">Initial investment</label><div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="swp-investment" data-key="investment" value="2500000" min="10000" max="100000000" step="10000"></div><input type="range" data-for="swp-investment" min="10000" max="100000000" step="10000" value="2500000" aria-label="Initial investment slider"></div>
