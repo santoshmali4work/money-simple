@@ -28,6 +28,10 @@
 <div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="monthly" data-key="monthly" value="5000" min="500" step="500"></div>
 <input type="range" data-for="monthly" min="500" max="100000" step="500" value="5000" aria-label="Invest each month slider">
 </div><div class="field">
+<label for="stepup">Annual SIP increase<span class="hint">Optional yearly increase in your monthly investment.</span></label>
+<div class="input-row"><input type="number" inputmode="decimal" id="stepup" data-key="stepup" value="0" min="0" max="100" step="1"><span class="affix">%</span></div>
+<input type="range" data-for="stepup" min="0" max="25" step="1" value="0" aria-label="Annual SIP increase slider">
+</div><div class="field">
 <label for="years">For how many years</label>
 <div class="input-row"><input type="number" inputmode="decimal" id="years" data-key="years" value="20" min="1" step="1"><span class="affix">years</span></div>
 <input type="range" data-for="years" min="1" max="40" step="1" value="20" aria-label="For how many years slider">
