@@ -12,6 +12,15 @@
 <meta property="og:description" content="Free money calculators and straightforward guides. Try the numbers before you decide.">
 <meta property="og:type" content="website">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var desktopUA = !/Android.*Mobile|iPhone|iPod|Mobile Safari|Windows Phone/i.test(ua);
+  if (desktopUA && window.matchMedia("(max-width: 1100px)").matches) {
+    document.documentElement.classList.add("desktop-site-mode");
+  }
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="/money-simple-share-icon.svg" type="image/svg+xml" sizes="any">
 <link rel="shortcut icon" href="/money-simple-share-icon.svg" type="image/svg+xml">
