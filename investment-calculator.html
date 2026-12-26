@@ -13,15 +13,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="/money-simple-share-icon.svg" type="image/svg+xml" sizes="any">
 <link rel="shortcut icon" href="/money-simple-share-icon.svg" type="image/svg+xml">
-<style>
-.investment-tabs{display:flex;gap:.45rem;margin:1.1rem 0 1.25rem;padding:.35rem;border:1px solid var(--rule);border-radius:1rem;background:var(--paper-2)}
-.investment-tabs button{flex:1;min-width:0;padding:.75rem .5rem;border:0;border-radius:.7rem;background:transparent;color:var(--pencil);font:700 .95rem var(--display);cursor:pointer}
-.investment-tabs button[aria-selected="true"]{background:white;color:var(--green-dark);box-shadow:0 2px 8px rgba(23,43,37,.08)}
-.investment-panel[hidden]{display:none}
-.investment-panel h2{margin:.2rem 0 .45rem;font-size:1.45rem;letter-spacing:-.035em}
-.investment-panel .lede{margin-bottom:1rem}
-@media(max-width:380px){.investment-tabs{gap:.2rem}.investment-tabs button{font-size:.86rem;padding:.7rem .25rem}}
-</style>
+
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -103,20 +95,4 @@
     }
   }
   buttons.forEach(function(button,index){
-    button.addEventListener("click", function(){ activate(button.dataset.tab, true); });
-    button.addEventListener("keydown", function(event){
-      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-        event.preventDefault();
-        var next = (index + (event.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length;
-        buttons[next].focus();
-        activate(buttons[next].dataset.tab, true);
-      }
-    });
-  });
-  var requested = new URLSearchParams(window.location.search).get("tab");
-  activate(["sip","stp","swp"].indexOf(requested) >= 0 ? requested : "sip", false);
-})();
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-</body>
-</html>
+    button.a<script src="investment-tabs.js" defer></script>
