@@ -22,17 +22,18 @@
 <main class="wrap">
 <h1>STP calculator</h1>
 <p class="lede">Estimate how a lump sum could move gradually from a source mutual fund scheme to a target scheme. Read <a href="guide-stp.html">STP basics</a> to understand how it works.</p>
+<p class="fine-print"><a href="investment-calculator.html?tab=stp">Open the combined SIP, STP and SWP investment calculator</a></p>
 <section class="calc" aria-label="STP calculator">
 <form data-calc="stp" novalidate>
 <div class="field">
 <label for="corpus">Initial source investment</label>
 <div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="corpus" data-key="corpus" value="1000000" min="10000" max="100000000" step="10000"></div>
-<input type="range" data-for="corpus" min="10000" max="10000000" step="10000" value="1000000" aria-label="Initial source investment slider">
+<input type="range" data-for="corpus" min="10000" max="100000000" step="10000" value="1000000" aria-label="Initial source investment slider">
 </div>
 <div class="field">
 <label for="transfer">Monthly transfer amount</label>
 <div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="transfer" data-key="transfer" value="25000" min="500" max="1000000" step="500"></div>
-<input type="range" data-for="transfer" min="500" max="250000" step="500" value="25000" aria-label="Monthly transfer amount slider">
+<input type="range" data-for="transfer" min="500" max="1000000" step="500" value="25000" aria-label="Monthly transfer amount slider">
 </div>
 <div class="field">
 <label for="years">Transfer period</label>
@@ -42,12 +43,12 @@
 <div class="field">
 <label for="sourceRate">Assumed yearly return on source scheme<span class="hint">Illustrative only. The source scheme's value can fall.</span></label>
 <div class="input-row"><input type="number" inputmode="decimal" id="sourceRate" data-key="sourceRate" value="5" min="-50" max="50" step="0.5"><span class="affix">%</span></div>
-<input type="range" data-for="sourceRate" min="-20" max="20" step="0.5" value="5" aria-label="Source scheme assumed yearly return slider">
+<input type="range" data-for="sourceRate" min="-50" max="50" step="0.5" value="5" aria-label="Source scheme assumed yearly return slider">
 </div>
 <div class="field">
 <label for="targetRate">Assumed yearly return on target scheme<span class="hint">Try different rates, including negative ones, to see how estimates change.</span></label>
 <div class="input-row"><input type="number" inputmode="decimal" id="targetRate" data-key="targetRate" value="10" min="-50" max="50" step="0.5"><span class="affix">%</span></div>
-<input type="range" data-for="targetRate" min="-20" max="20" step="0.5" value="10" aria-label="Target scheme assumed yearly return slider">
+<input type="range" data-for="targetRate" min="-50" max="50" step="0.5" value="10" aria-label="Target scheme assumed yearly return slider">
 </div>
 </form>
 <div data-out aria-live="polite"></div>

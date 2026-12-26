@@ -524,3 +524,41 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
     border-radius: .9rem;
   }
 }
+
+
+/* Combined SIP, STP and SWP investment calculator */
+.investment-tabs { display:flex; gap:.45rem; margin:1.1rem 0 1.25rem; padding:.35rem; border:1px solid var(--rule); border-radius:1rem; background:var(--paper-2); }
+.investment-tabs button { flex:1; min-width:0; padding:.75rem .5rem; border:0; border-radius:.7rem; background:transparent; color:var(--pencil); font:700 .95rem var(--display); cursor:pointer; }
+.investment-tabs button[aria-selected="true"] { background:white; color:var(--green-dark); box-shadow:0 2px 8px rgba(23,43,37,.08); }
+.investment-panel[hidden] { display:none !important; }
+.investment-panel h2 { margin:.2rem 0 .45rem; font-size:1.45rem; letter-spacing:-.035em; }
+.investment-panel .lede { margin-bottom:1rem; }
+@media(max-width:380px) { .investment-tabs { gap:.2rem; } .investment-tabs button { font-size:.86rem; padding:.7rem .25rem; } }
+
+
+/* Explanatory content inside the combined investment calculator */
+.investment-explainer {
+  margin: .9rem 0 1.4rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--paper-2);
+}
+.investment-explainer h3 {
+  margin: .9rem 0 .3rem;
+  color: var(--ink);
+  font-size: 1rem;
+  letter-spacing: -.02em;
+}
+.investment-explainer h3:first-child { margin-top: 0; }
+.investment-explainer p, .investment-explainer li {
+  color: var(--pencil);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.investment-explainer p { margin: .25rem 0 .5rem; }
+.investment-explainer ul { margin: .35rem 0 .55rem; padding-left: 1.2rem; }
+.investment-explainer li + li { margin-top: .2rem; }
+@media (max-width: 520px) {
+  .investment-explainer { padding: .9rem; }
+}
