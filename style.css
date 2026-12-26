@@ -709,3 +709,109 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   body:has(.hero-modern) .hero-modern .hero-art { min-height: 19rem; }
   body:has(.hero-modern) .featured { padding: 1rem; }
 }
+
+
+/* Approved reference direction: full-width, illustration-led Money Simple hero */
+@media (min-width: 761px) {
+  body:has(.hero-modern) .hero-modern {
+    width: 100vw;
+    max-width: none;
+    margin: .35rem calc(50% - 50vw) 3.6rem;
+    padding: clamp(2.2rem, 4.6vw, 4.8rem) max(4.2vw, calc((100vw - 88rem) / 2));
+    min-height: clamp(34rem, 48vw, 43rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 4rem);
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(112deg, #f2faf4 0%, #f7fbf7 54%, #eef8f0 100%);
+    box-shadow: none;
+    isolation: isolate;
+  }
+  body:has(.hero-modern) .hero-modern::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -5%;
+    right: -5%;
+    bottom: -3.2rem;
+    height: 8.5rem;
+    background: linear-gradient(170deg, #dff4e4 0%, #e9f8eb 72%);
+    border-radius: 50% 50% 0 0 / 45% 45% 0 0;
+    transform: rotate(-1.4deg);
+  }
+  body:has(.hero-modern) .hero-modern .hero-copy { max-width: 43rem; }
+  body:has(.hero-modern) .hero-modern h1 {
+    max-width: 13ch;
+    margin: .6rem 0 1rem;
+    font-size: clamp(3.1rem, 5.4vw, 5.15rem);
+    line-height: .99;
+    letter-spacing: -.065em;
+  }
+  body:has(.hero-modern) .hero-modern .lede {
+    max-width: 38rem;
+    font-size: clamp(1.08rem, 1.45vw, 1.35rem);
+    line-height: 1.48;
+  }
+  body:has(.hero-modern) .hero-modern .eyebrow {
+    padding: .65rem 1rem;
+    margin-bottom: 1.05rem;
+    font-size: .9rem;
+    letter-spacing: .02em;
+    text-transform: none;
+    background: #e5f6df;
+  }
+  body:has(.hero-modern) .hero-modern .actions { gap: .85rem; margin-top: 1.6rem; }
+  body:has(.hero-modern) .hero-modern .actions .btn {
+    min-height: 3.65rem;
+    padding: .9rem 1.5rem;
+    border-radius: 999px;
+    font-size: 1.02rem;
+  }
+  body:has(.hero-modern) .hero-modern .hero-proof {
+    gap: 1.1rem;
+    margin-top: 2rem;
+    font-size: .95rem;
+  }
+  body:has(.hero-modern) .hero-modern .hero-art {
+    width: 100%;
+    min-height: 30rem;
+    align-self: center;
+  }
+  body:has(.hero-modern) .hero-modern .growth-chart {
+    top: 6%;
+    right: 0;
+    width: 108%;
+    height: 83%;
+  }
+  body:has(.hero-modern) .hero-modern .coin-jar {
+    right: 5%;
+    left: auto;
+    bottom: 0;
+    transform: scale(1.12);
+    transform-origin: bottom center;
+  }
+  body:has(.hero-modern) .hero-modern .art-glow {
+    inset: 13% 0 0;
+    background: #e0f4e5;
+    opacity: .85;
+  }
+}
+@media (max-width: 760px) {
+  body:has(.hero-modern) .hero-modern {
+    width: 100%;
+    margin: .35rem 0 2.5rem;
+    border-radius: 1.35rem;
+    padding: 1.35rem;
+    background: linear-gradient(145deg, #f2faf4 0%, #f8fbf8 72%, #eaf7ed 100%);
+  }
+  body:has(.hero-modern) .hero-modern h1 {
+    max-width: 15ch;
+    font-size: clamp(2.35rem, 8vw, 3.4rem);
+    line-height: 1.03;
+  }
+  body:has(.hero-modern) .hero-modern .actions .btn {
+    min-height: 2.9rem;
+    padding: .75rem 1rem;
+  }
+  body:has(.hero-modern) .hero-modern .hero-art { min-height: 20rem; }
+}
