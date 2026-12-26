@@ -443,3 +443,28 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   .art-caption strong { font-size: .76rem; }
   .art-caption small { font-size: .7rem; }
 }
+
+/* Editorial financial-growth illustration */
+.editorial-art { min-height: 24rem; }
+.editorial-art-glow { position:absolute; inset:8% 4% 4%; border-radius:50%; background:radial-gradient(ellipse,#e0efdf 0%,#edf5e9 46%,transparent 74%); filter:blur(18px); }
+.editorial-growth { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.editorial-arc { stroke-dasharray:520; stroke-dashoffset:520; animation:draw-growth 2.2s ease-out .2s forwards; }
+.editorial-leaves { transform-box:fill-box; transform-origin:50% 100%; animation:leaf-sway 5.5s ease-in-out 2.2s infinite alternate; }
+.editorial-coins { animation:coin-rise 4.8s ease-in-out 2s infinite; }
+.editorial-note { position:absolute; right:0; bottom:1%; display:flex; align-items:center; gap:.6rem; padding:.65rem .85rem; border:1px solid #dce9df; border-radius:999px; background:rgba(255,255,255,.9); box-shadow:0 8px 25px rgba(23,43,37,.07); }
+.editorial-note-dot { width:.5rem; height:.5rem; flex:0 0 .5rem; border-radius:50%; background:#58a976; }
+.editorial-note strong,.editorial-note small { display:block; }
+.editorial-note strong { font-size:.76rem; }
+.editorial-note small { color:var(--pencil); font-size:.7rem; }
+@keyframes draw-growth { to { stroke-dashoffset:0; } }
+@keyframes leaf-sway { from { transform:rotate(-1deg); } to { transform:rotate(1.2deg); } }
+@keyframes coin-rise { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+@media(max-width:900px) {
+ .editorial-art { min-height:25rem; }
+ .editorial-note { left:50%; right:auto; bottom:0; width:max-content; max-width:100%; transform:translateX(-50%); }
+}
+@media(max-width:390px) { .editorial-art { min-height:23rem; } .editorial-note { font-size:.9rem; } }
+@media(prefers-reduced-motion:reduce) {
+ .editorial-arc,.editorial-leaves,.editorial-coins { animation:none !important; }
+ .editorial-arc { stroke-dashoffset:0; }
+}
