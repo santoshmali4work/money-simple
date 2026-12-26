@@ -443,3 +443,52 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   .art-caption strong { font-size: .76rem; }
   .art-caption small { font-size: .7rem; }
 }
+
+
+/* Layout-only homepage refresh preview — all existing copy and headings remain unchanged */
+@media (min-width: 901px) {
+  body:has(.hero-modern) main.wrap { width: min(100% - 3.5rem, 76rem); }
+  body:has(.hero-modern) .hero-modern {
+    min-height: 29rem;
+    margin: .5rem 0 3.8rem;
+    padding: clamp(2rem, 4vw, 3.5rem);
+    border-radius: 1.8rem;
+  }
+  body:has(.hero-modern) .hero-art { min-height: 25rem; }
+  body:has(.hero-modern) .featured {
+    display: grid;
+    grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.28fr);
+    align-items: center;
+    column-gap: 2rem;
+    padding: 2rem;
+    border-radius: 1.5rem;
+  }
+  body:has(.hero-modern) .featured .section-intro { align-self: start; padding: .5rem 0; }
+  body:has(.hero-modern) .featured .calc { margin: 0; }
+  body:has(.hero-modern) .featured .fine-print,
+  body:has(.hero-modern) .featured > .actions { grid-column: 2; }
+  body:has(.hero-modern) .featured .fine-print { margin-top: .8rem; }
+  body:has(.hero-modern) .featured > .actions { margin-top: .6rem; }
+  body:has(.hero-modern) main.wrap > section:not(.hero):not(.featured) { margin-top: 4.5rem; }
+  body:has(.hero-modern) .section-intro { max-width: 48rem; margin-bottom: 1.4rem; }
+  body:has(.hero-modern) .tool-grid { gap: 1.15rem; }
+  body:has(.hero-modern) .tool-card { min-height: 14rem; padding: 1.45rem; }
+  body:has(.hero-modern) .guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  body:has(.hero-modern) .guide-card { min-height: 9.5rem; padding: 1.25rem; }
+  body:has(.hero-modern) .social-note { padding: 2.1rem 2.3rem; border-radius: 1.5rem; }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+  body:has(.hero-modern) .featured { padding: 1.5rem; }
+  body:has(.hero-modern) .tool-grid { gap: .9rem; }
+  body:has(.hero-modern) .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  body:has(.hero-modern) main.wrap { padding-top: 1rem; }
+  body:has(.hero-modern) .hero-modern { margin-bottom: 2.3rem; }
+  body:has(.hero-modern) .featured { margin-bottom: 3rem; border-radius: 1.1rem; }
+  body:has(.hero-modern) main.wrap > section:not(.hero):not(.featured) { margin-top: 3rem; }
+  body:has(.hero-modern) .tool-grid { gap: .75rem; }
+  body:has(.hero-modern) .tool-card { border-radius: 1rem; }
+  body:has(.hero-modern) .guide-grid { gap: .7rem; }
+  body:has(.hero-modern) .social-note { margin-top: 3rem; border-radius: 1.1rem; }
+}
