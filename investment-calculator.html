@@ -77,22 +77,6 @@
 <div class="links"><a href="https://x.com/iamsantoshmali">@iamsantoshmali on X</a><a href="about.html">About</a><a href="disclaimer.html">Disclaimer</a></div>
 </div></footer>
 <script src="calc.js" defer></script>
-<script>
-(function(){
-  var buttons = Array.from(document.querySelectorAll("[data-tab]"));
-  var panels = Array.from(document.querySelectorAll(".investment-panel"));
-  function activate(name, updateUrl) {
-    buttons.forEach(function(button){
-      var active = button.dataset.tab === name;
-      button.setAttribute("aria-selected", active ? "true" : "false");
-      button.tabIndex = active ? 0 : -1;
-    });
-    panels.forEach(function(panel){ panel.hidden = panel.id !== "panel-" + name; });
-    if (updateUrl && window.history && window.history.replaceState) {
-      var url = new URL(window.location.href);
-      url.searchParams.set("tab", name);
-      window.history.replaceState({}, "", url);
-    }
-  }
-  buttons.forEach(function(button,index){
-    button.a<script src="investment-tabs.js" defer></script>
+<script src="investment-tabs.js" defer></script>
+</body>
+</html>
