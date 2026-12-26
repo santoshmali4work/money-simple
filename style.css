@@ -678,8 +678,8 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
 }
 
 
-/* Wider tablet/mobile breakpoint: also handles Android browsers using a desktop-width layout viewport */
-@media (max-width: 1100px) {
+/* Compact mobile breakpoint. Desktop-site browsers retain the intended side-by-side hero. */
+@media (max-width: 760px) {
   body:has(.hero-modern) main.wrap { width: min(100% - 2.5rem, 68rem); }
   body:has(.hero-modern) .hero-modern {
     grid-template-columns: minmax(0, 1fr);
