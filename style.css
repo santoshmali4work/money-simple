@@ -468,3 +468,8 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
  .editorial-arc,.editorial-leaves,.editorial-coins { animation:none !important; }
  .editorial-arc { stroke-dashoffset:0; }
 }
+
+/* Approved homepage hero artwork */
+.approved-hero-image { display:flex; align-items:center; justify-content:center; min-width:0; }
+.approved-hero-image img { display:block; width:100%; height:auto; max-width:640px; object-fit:contain; border-radius:18px; }
+@media(max-width:900px) { .approved-hero-image { width:100%; } .approved-hero-image img { max-width:100%; } }
