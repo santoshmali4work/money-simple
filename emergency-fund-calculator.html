@@ -31,6 +31,10 @@
 <label for="months">How much cover feels right</label>
 <div class="input-row"><select id="months" data-key="months"><option value="3">3 months: stable job, no dependants</option><option value="6" selected>6 months: a good starting rule</option><option value="9">9 months: income that varies, or freelance</option><option value="12">12 months: one earner, family to support</option></select></div>
 </div><div class="field">
+<label for="current">Emergency savings you already have<span class="hint">Include only money set aside for emergencies.</span></label>
+<div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="current" data-key="current" value="0" min="0" step="1000"></div>
+<input type="range" data-for="current" min="0" max="1000000" step="1000" value="0" aria-label="Emergency savings you already have slider">
+</div><div class="field">
 <label for="saving">What you can set aside each month<span class="hint">Optional. Leave it at 0 to skip.</span></label>
 <div class="input-row"><span class="affix">₹</span><input type="number" inputmode="decimal" id="saving" data-key="saving" value="5000" min="0" step="500"></div>
 <input type="range" data-for="saving" min="0" max="100000" step="500" value="5000" aria-label="What you can set aside each month slider">
