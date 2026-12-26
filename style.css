@@ -858,3 +858,46 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
   body:has(.hero-modern) .hero-modern .hero-art { min-height: 19rem; }
   body:has(.hero-modern) .hero-modern .actions .btn { padding: .65rem .8rem; font-size: .82rem; }
 }
+
+
+/* Chrome on Android with "Desktop site" enabled: detect its desktop user-agent
+   and preserve the approved two-column hero even when the emulated viewport is narrow. */
+html.desktop-site-mode body:has(.hero-modern) .hero-modern {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) !important;
+  align-items: center !important;
+  gap: clamp(.7rem, 2.5vw, 2rem) !important;
+  min-height: 31rem !important;
+}
+html.desktop-site-mode body:has(.hero-modern) .hero-modern .hero-copy {
+  max-width: none !important;
+  min-width: 0 !important;
+}
+html.desktop-site-mode body:has(.hero-modern) .hero-modern h1 {
+  max-width: 12ch !important;
+  font-size: clamp(1.9rem, 4vw, 3.8rem) !important;
+  line-height: 1.02 !important;
+}
+html.desktop-site-mode body:has(.hero-modern) .hero-modern .lede {
+  font-size: clamp(.88rem, 1.2vw, 1.12rem) !important;
+}
+html.desktop-site-mode body:has(.hero-modern) .hero-modern .hero-art {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 22rem !important;
+  margin: 0 !important;
+}
+html.desktop-site-mode body:has(.hero-modern) .hero-modern .coin-jar {
+  left: 50% !important;
+  right: auto !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) scale(.82) !important;
+}
+html.desktop-site-mode body:has(.hero-modern) .hero-modern .actions {
+  flex-wrap: wrap !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+html.desktop-site-mode body:has(.hero-modern) .hero-modern .actions .btn {
+  width: auto !important;
+}
