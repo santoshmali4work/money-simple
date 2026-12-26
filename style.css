@@ -494,18 +494,33 @@ input[type="range"] { width: 100%; margin: .75rem 0 .05rem; accent-color: var(--
 }
 
 /* Mobile card browsing refinement — preserve all existing copy */
-@media (min-width: 381px) and (max-width: 620px) {
+@media (min-width: 340px) and (max-width: 620px) {
   body:has(.hero-modern) .tool-grid,
   body:has(.hero-modern) .guide-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .7rem;
+    gap: .65rem;
   }
   body:has(.hero-modern) .tool-card {
-    min-height: 12.5rem;
-    padding: 1rem;
+    min-height: 12rem;
+    padding: .85rem;
+    border-radius: .9rem;
+  }
+  body:has(.hero-modern) .tool-card .tool-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+    margin-bottom: .65rem;
+  }
+  body:has(.hero-modern) .tool-card .what,
+  body:has(.hero-modern) .guide-card .what {
+    font-size: .94rem;
+  }
+  body:has(.hero-modern) .tool-card .why,
+  body:has(.hero-modern) .guide-card .why {
+    font-size: .82rem;
   }
   body:has(.hero-modern) .guide-card {
-    min-height: 9rem;
-    padding: .95rem;
+    min-height: 9.5rem;
+    padding: .9rem;
+    border-radius: .9rem;
   }
 }
