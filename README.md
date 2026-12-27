@@ -1,70 +1,97 @@
 # Money Simple
 
-Free money calculators and plain-language guides for young Indians.
-A plain HTML, CSS and JavaScript site. No build step, no frameworks, no dependencies.
+Free money calculators and plain-language financial guides for everyday questions in India.
+
+A lightweight static site built with HTML, CSS and vanilla JavaScript. No framework, build step or package dependencies.
 
 Author: Santosh Mali ([@iamsantoshmali](https://x.com/iamsantoshmali))
 
 ## What is on the site
 
-- Calculators: SIP, EMI, FD, emergency fund, inflation
-- Guides: emergency fund, SIP basics, direct vs regular mutual funds
-- Pages: about, disclaimer, 404
+### Calculators
+- Combined investment calculator: SIP, STP and SWP
+- EMI, fixed deposit (FD), emergency fund and inflation calculators
+- Legacy standalone SIP, STP and SWP calculator URLs remain available
 
-## Files
+### Guides
+- Budgeting basics
+- Credit score
+- Cyber safety
+- Direct vs regular mutual funds
+- Diversification
+- Emergency fund
+- Health insurance
+- IPO basics
+- Quiet money milestones
+- SIP basics
+- STP basics
+- SWP basics
+- Term insurance
 
-All files sit in one folder. There are no sub-folders, so they can be uploaded from a phone.
+### Information pages
+- Home, calculators directory and guides directory
+- About, Contact Us, Disclaimer and Advertise & Partnerships
+- Custom 404 page and offline fallback page
 
-| File | What it does |
+## Project files
+
+All files are in the repository root.
+
+| File or pattern | Purpose |
 | --- | --- |
-| `index.html` | Home page with the live SIP statement |
-| `calculators.html`, `guides.html` | Index pages |
-| `*-calculator.html` | One page per calculator |
-| `guide-*.html` | One page per guide |
-| `about.html`, `disclaimer.html`, `404.html` | Info pages |
-| `style.css` | All styling |
-| `calc.js` | All calculator maths |
-| `favicon.svg`, `robots.txt` | Site icon and crawler rules |
+| `index.html` | Homepage and quick SIP estimate |
+| `calculators.html`, `guides.html` | Directories |
+| `*-calculator.html` | Calculator pages |
+| `investment-calculator.html` | Combined SIP, STP and SWP calculator |
+| `guide-*.html` | Financial education guides |
+| `about.html`, `contact.html`, `disclaimer.html`, `advertise.html` | Site information and disclosures |
+| `404.html`, `offline.html` | Not-found and offline pages |
+| `calc.js` | Calculator formulas and browser-side rendering |
+| `investment-tabs.js` | Combined calculator tabs |
+| `style.css` | Site-wide styling |
+| `register-sw.js`, `sw.js` | Service-worker registration and offline caching |
+| `manifest.webmanifest`, `money-simple-icon.svg`, `money-simple-share-icon.svg`, `favicon.svg` | Install and browser icons |
+| `robots.txt`, `sitemap.xml` | Search crawler instructions and sitemap |
+| `vercel.json` | Hosting headers and security configuration |
+| `.github/` | Repository automation and security workflows |
 
 ## Hosting
 
-Hosted on Vercel, connected to this GitHub repo.
+Hosted on Vercel and connected to this GitHub repository.
 
-- Framework Preset: Other
-- Build Command: empty
-- Output Directory: empty
-
-Every commit to the main branch redeploys the site in about a minute.
+- Framework preset: Other
+- Build command: none
+- Output directory: repository root
+- Commits to `main` trigger production deployments.
 
 ## How to edit
 
-1. Open the file on GitHub and tap the pencil icon.
-2. Change the text and tap Commit changes.
-3. Vercel updates the live site by itself.
+1. Open the relevant file in GitHub.
+2. Make the change and commit it to a feature branch.
+3. Open a pull request and check its Vercel preview.
+4. Merge only after reviewing the preview.
 
-Tips:
+## Calculator formulas and assumptions
 
-- Change the look in `style.css`. Colours are set once at the top of the file.
-- Change calculator maths only in `calc.js`.
-- To add a page, upload a new `.html` file and link to it from the other pages.
+- **SIP:** monthly rate = `(1 + annual rate)^(1/12) - 1`; each contribution is added at the start of the month and earns that month's assumed return. Annual SIP step-up, if used, is applied every 12 months.
+- **STP and SWP:** monthly rate = `(1 + annual rate)^(1/12) - 1`; returns are applied monthly and transfers or withdrawals occur at month-end.
+- **EMI:** `P × r × (1+r)^n / ((1+r)^n - 1)`, where `r` is the monthly interest rate and `n` is the number of monthly payments. A zero-rate loan is handled separately.
+- **FD:** `P × (1 + r/m)^(m × t)`, where `m` is the number of compounding periods per year.
+- **Emergency fund:** monthly expenses × months of cover, less eligible savings already set aside.
+- **Inflation:** future cost = today's cost × `(1 + rate)^years`.
 
-## Calculator formulas
+For SIP, STP and SWP, the entered annual rate is treated as an **effective annual rate** and converted to an equivalent monthly rate. All outputs are illustrations, not forecasts or guarantees. Actual market returns fluctuate and may be negative. Taxes, fees and exit loads are excluded where noted in the calculators.
 
-- SIP: future value = P x (((1+i)^n - 1) / i) x (1+i), where i = annual rate / 12 / 100 and payment is at the start of each month
-- EMI: P x r x (1+r)^n / ((1+r)^n - 1), where r is the monthly rate
-- FD: P x (1 + r/m)^(m x t), where m is compounding periods per year
-- Emergency fund: monthly expenses x months of cover
-- Inflation: future cost = today's cost x (1 + rate)^years
+## Editorial and privacy principles
 
-Results are estimates. Returns in the guides are illustrative, not promised.
+- No stock, fund, coin or product recommendations.
+- No guaranteed-return claims.
+- State the assumptions and limitations behind every estimate.
+- Calculator inputs are processed in the browser by the calculator code.
+- Vercel Web Analytics separately measures aggregated site-usage information; see the Privacy and Analytics section on the Disclaimer page.
+- Label sponsored content and disclose material commercial relationships.
+- Keep the Disclaimer page accessible from site pages.
 
-## Rules for content
+## Security
 
-- No product, stock, fund or coin recommendations
-- No guaranteed returns
-- State the assumptions behind every number
-- Keep the disclaimer page linked from every page
-
-## Disclaimer
-
-For education only. Not investment, tax or legal advice.
+Security headers are configured in `vercel.json`. GitHub security automation is maintained under `.github/`. Review deployment previews and workflow results before merging changes.
