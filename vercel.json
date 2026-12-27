@@ -47,7 +47,7 @@
       "has": [
         {
           "type": "host",
-          "value": "money-simple.vercel.app"
+          "value": "^money-simple\\.vercel\\.app$"
         }
       ]
     }
