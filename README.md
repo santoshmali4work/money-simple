@@ -57,7 +57,7 @@ All files are in the repository root.
 
 ## Hosting
 
-Hosted on Vercel and connected to this GitHub repository.
+Production domain: https://moneysimple.in (registered and managed through Hostinger). Hosted on Vercel and connected to this GitHub repository. The legacy https://money-simple.vercel.app address redirects permanently to the production domain.
 
 - Framework preset: Other
 - Build command: none
