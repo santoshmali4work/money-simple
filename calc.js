@@ -20,7 +20,7 @@
 
   var calcs = {
     sip: function (v) {
-      var balance = 0, invested = 0, monthly = v.rate / 1200, months = v.years * 12;
+      var balance = 0, invested = 0, monthly = Math.pow(1 + v.rate / 100, 1 / 12) - 1, months = v.years * 12;
       var payment = v.monthly, step = v.stepup || 0;
       for (var month = 1; month <= months; month++) {
         if (month > 1 && (month - 1) % 12 === 0) payment *= 1 + step / 100;
@@ -28,7 +28,7 @@
         invested += payment;
       }
       return { rows: [["You put in", invested], ["Growth at " + v.rate + "% a year", balance - invested], ["Value after " + v.years + " years", balance, true]],
-        note: "Assumes the same return every year and a payment at the start of each month. The optional SIP increase is applied once every 12 months. Real returns move up and down and are not guaranteed." };
+        note: "Treats the entered annual rate as an effective annual rate and converts it to an equivalent monthly rate. Assumes the same monthly return and a payment at the start of each month. The optional SIP increase is applied once every 12 months. Real returns move up and down and are not guaranteed." };
     },
     emi: function (v) {
       var P = v.loan, n = v.years * 12, r = v.rate / 1200;
