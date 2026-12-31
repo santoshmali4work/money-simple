@@ -18,7 +18,7 @@ async function findMainActivity(dir) {
 const file = await findMainActivity(path.join(androidRoot, 'app', 'src', 'main', 'java'));
 if (!file) throw new Error('Generated MainActivity.java was not found.');
 const current = await readFile(file, 'utf8');
-const packageLine = current.match(/^package\\s+[^;]+;/m)?.[0];
+const packageLine = current.match(/^package\s+[^;]+;/m)?.[0];
 if (!packageLine) throw new Error('Could not determine MainActivity package name.');
 
 const source = `${packageLine}
