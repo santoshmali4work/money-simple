@@ -14,8 +14,20 @@ for (const [density,size] of densities) {
   const icon = await sharp(logoSvg).resize(size,size,{fit:'contain'}).png().toBuffer();
   await writeFile(path.join(dir,'ic_launcher.png'),icon);
   await writeFile(path.join(dir,'ic_launcher_round.png'),icon);
-  const foreground = await sharp(logoSvg)
-    .resize(size*3,size*3,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}})
+  // Adaptive icons need only the white rupee mark on transparency; the
+  // green rounded-square background is supplied separately by Android.
+  const { data, info } = await sharp(logoSvg).resize(512,512,{fit:'contain'}).raw().toBuffer({ resolveWithObject: true });
+  const transparentMark = Buffer.alloc(info.width * info.height * 4);
+  for (let i = 0, p = 0; i < data.length; i += info.channels, p += 4) {
+    const red = data[i], green = data[i + 1], blue = data[i + 2];
+    const alpha = Math.max(0, Math.min(255, Math.round((red - 35) * 1.16)));
+    transparentMark[p] = 255;
+    transparentMark[p + 1] = 255;
+    transparentMark[p + 2] = 255;
+    transparentMark[p + 3] = alpha;
+  }
+  const foreground = await sharp(transparentMark, { raw: { width: 512, height: 512, channels: 4 } })
+    .resize(size * 3, size * 3, { fit: 'contain' })
     .png().toBuffer();
   await writeFile(path.join(dir,'ic_launcher_foreground.png'),foreground);
 }
