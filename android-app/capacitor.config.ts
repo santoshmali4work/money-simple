@@ -4,16 +4,13 @@ const config: CapacitorConfig = {
   appId: 'in.moneysimple.app',
   appName: 'Money Simple',
   webDir: 'www',
-  android: {
-    allowMixedContent: false
-  },
+  android: { allowMixedContent: false },
   plugins: {
     StatusBar: {
       style: 'DARK',
-      backgroundColor: '#f5f7f4',
-      overlaysWebView: false
+      backgroundColor: '#f7f8f5',
+      overlaysWebView: true
     }
   }
 };
-
 export default config;
