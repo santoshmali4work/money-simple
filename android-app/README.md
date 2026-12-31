@@ -8,6 +8,10 @@ This folder contains the dedicated Capacitor Android app project. It reuses the 
 - Android Studio with the Android SDK installed
 - Java 21 (use the JDK bundled with Android Studio if configured)
 
+## Automated test build
+
+The `android-v1` branch includes a GitHub Actions workflow that builds a debug APK and stores it as the `money-simple-debug-apk` artifact when Android app files change. This APK is for device testing only; it is not a Play Store release build.
+
 ## First-time setup
 
 From this folder:
