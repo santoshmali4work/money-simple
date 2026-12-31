@@ -6,6 +6,13 @@ const config: CapacitorConfig = {
   webDir: 'www',
   android: {
     allowMixedContent: false
+  },
+  plugins: {
+    StatusBar: {
+      style: 'LIGHT',
+      backgroundColor: '#f5f7f4',
+      overlaysWebView: false
+    }
   }
 };
 
