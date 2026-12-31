@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm, stat } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,10 +22,19 @@ for (const entry of await readdir(repoRoot, { withFileTypes: true })) {
 const homepage = path.join(webDir, 'index.html');
 try { await stat(homepage); } catch { throw new Error('index.html was not copied. Check the repository root and copy rules.'); }
 
+// Enable viewport safe-area values for device cutouts and edge-to-edge layouts.
+for (const entry of await readdir(webDir, { withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+  const file = path.join(webDir, entry.name);
+  let html = await readFile(file, 'utf8');
+  html = html.replace(/<meta name="viewport" content="([^"]*)">/i, (_, value) =>
+    '<meta name="viewport" content="' + (value.includes('viewport-fit=cover') ? value : value + ', viewport-fit=cover') + '">');
+  await writeFile(file, html);
+}
+
 // Use the WebView's real safe-area inset instead of assuming every Android phone
 // has the same status-bar height. Native status-bar overlay is disabled in Capacitor.
 const cssPath = path.join(webDir, 'style.css');
-const { readFile, writeFile } = await import('node:fs/promises');
 const css = await readFile(cssPath, 'utf8');
 await writeFile(cssPath, css + `
 
