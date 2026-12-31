@@ -35,7 +35,9 @@ const cssPath = path.join(webDir, 'style.css');
 const css = await readFile(cssPath, 'utf8');
 await writeFile(cssPath, css + `
 
-/* Android app only: keep content clear of the overlaid system status bar. */
-html { padding-top: env(safe-area-inset-top, 24px); }
+/* Android app only: keep content clear of the system status bar. */
+html { padding-top: 28px; }
+/* Keep the brand and navigation pinned below the Android status bar while scrolling. */
+.site-head { top: 28px; }
 `);
 console.log('Website files copied with Android status-bar safe-area spacing.');
