@@ -34,6 +34,8 @@ for (const entry of await readdir(webDir, { withFileTypes: true })) {
 
 // Use the WebView's real safe-area inset instead of assuming every Android phone
 // has the same status-bar height. Native status-bar overlay is disabled in Capacitor.
+// Keep the sticky brand/navigation header opaque so scrolling page content passes
+// underneath it without showing through the banner.
 const cssPath = path.join(webDir, 'style.css');
 const css = await readFile(cssPath, 'utf8');
 await writeFile(cssPath, css + `
@@ -41,6 +43,14 @@ await writeFile(cssPath, css + `
 /* Android app only: respect the actual device safe area, including cutouts. */
 html { padding-top: env(safe-area-inset-top, 0px); }
 /* Keep the complete brand/navigation header pinned below the system status bar. */
-.site-head { top: env(safe-area-inset-top, 0px); }
+.site-head {
+  top: env(safe-area-inset-top, 0px);
+  background: #f7f8f5 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  isolation: isolate;
+  z-index: 1000;
+}
 `);
-console.log('Website files copied with dynamic Android safe-area spacing.');
+console.log('Website files copied with dynamic Android safe-area spacing and an opaque sticky header.');
