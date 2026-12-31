@@ -18,29 +18,56 @@ async function findMainActivity(dir) {
 const file = await findMainActivity(path.join(androidRoot, 'app', 'src', 'main', 'java'));
 if (!file) throw new Error('Generated MainActivity.java was not found.');
 const current = await readFile(file, 'utf8');
-const packageLine = current.match(/^package\s+[^;]+;/m)?.[0];
+const packageLine = current.match(/^package\\s+[^;]+;/m)?.[0];
 if (!packageLine) throw new Error('Could not determine MainActivity package name.');
 
 const source = `${packageLine}
 
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowInsetsController;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    private void applyMoneySimpleStatusBar() {
+        getWindow().setStatusBarColor(Color.rgb(247, 248, 245));
+        View decor = getWindow().getDecorView();
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                controller.setSystemBarsAppearance(
+                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                );
+            }
+        } else {
+            decor.setSystemUiVisibility(
+                decor.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+            );
+        }
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        applyMoneySimpleStatusBar();
+    }
 
-        // Force dark system-bar icons for Money Simple's light app background.
-        getWindow().setStatusBarColor(Color.rgb(247, 248, 245));
-        View decor = getWindow().getDecorView();
-        decor.setSystemUiVisibility(
-            decor.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-        );
+    @Override
+    public void onResume() {
+        super.onResume();
+        applyMoneySimpleStatusBar();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) applyMoneySimpleStatusBar();
     }
 }
 `;
 await writeFile(file, source);
-console.log('Applied native Android light status bar and dark system icons.');
+console.log('Applied persistent native dark status-bar icons using WindowInsetsController with legacy fallback.');
