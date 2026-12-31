@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
   },
   plugins: {
     StatusBar: {
-      style: 'LIGHT',
+      style: 'DARK',
       backgroundColor: '#f5f7f4',
       overlaysWebView: false
     }
