@@ -12,6 +12,10 @@ This folder contains the dedicated Capacitor Android app project. It reuses the 
 
 The `android-v1` branch includes a GitHub Actions workflow that builds a debug APK and stores it as the `money-simple-debug-apk` artifact when Android app files change. This APK is for device testing only; it is not a Play Store release build.
 
+## Status bar
+
+The Capacitor Status Bar plugin is configured for the current light Money Simple theme: a light status-bar background with dark time, network and battery icons. If a dark app theme is introduced later, its status-bar icon style should be switched to light icons to preserve contrast.
+
 ## First-time setup
 
 From this folder:
