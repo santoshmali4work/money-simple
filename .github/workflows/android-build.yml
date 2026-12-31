@@ -36,6 +36,10 @@ jobs:
         working-directory: android-app
         run: npx cap add android
 
+      - name: Apply native Android status bar settings
+        working-directory: android-app
+        run: node scripts/configure-android.mjs
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
