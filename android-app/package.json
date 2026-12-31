@@ -1,0 +1,19 @@
+{
+  "name": "money-simple-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Android app wrapper for Money Simple",
+  "scripts": {
+    "copy:web": "node scripts/copy-web.mjs",
+    "android:add": "npm run copy:web && cap add android",
+    "android:sync": "npm run copy:web && cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
