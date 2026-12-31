@@ -36,6 +36,10 @@ jobs:
         working-directory: android-app
         run: npx cap add android
 
+      - name: Generate original Money Simple launcher icons
+        working-directory: android-app
+        run: npm run android:icons
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
