@@ -27,7 +27,7 @@ for (const [density,size] of densities) {
     transparentMark[p + 3] = alpha;
   }
   const foreground = await sharp(transparentMark, { raw: { width: 512, height: 512, channels: 4 } })
-    .resize(size * 3, size * 3, { fit: 'contain' })
+    .resize(Math.round(size * 2.25), Math.round(size * 2.25), { fit: 'contain' })
     .png().toBuffer();
   await writeFile(path.join(dir,'ic_launcher_foreground.png'),foreground);
 }
